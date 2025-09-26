@@ -1,0 +1,23 @@
+# Development Dockerfile with hot reload
+FROM node:22-alpine
+
+# Set working directory
+WORKDIR /usr/src/app
+
+# Copy package.json and package-lock.json
+COPY package*.json ./
+
+# Install all dependencies (including dev dependencies)
+RUN npm ci
+
+# Copy application code
+COPY . .
+
+# Build CSS assets
+RUN npm run build:css
+
+# Expose port
+EXPOSE 3000
+
+# Start the application with nodemon for hot reload
+CMD ["npm", "run", "dev"]

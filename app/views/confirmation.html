@@ -1,0 +1,55 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-panel govuk-panel--confirmation">
+      <h1 class="govuk-panel__title">P11D submitted successfully</h1>
+      <div class="govuk-panel__body">
+        Your reference number<br><strong>{{ referenceNumber }}</strong>
+      </div>
+    </div>
+
+    <p class="govuk-body">We have sent you a confirmation email.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+
+    <p class="govuk-body">
+      HMRC will process your P11D submission. You do not need to take any further action unless we contact you.
+    </p>
+
+    <p class="govuk-body">
+      You should provide your employee with a copy of their P11D. They may need this information for their Self Assessment.
+    </p>
+
+    <div class="govuk-inset-text">
+      <p>
+        Save or print this page for your records. The reference number is {{ referenceNumber }}.
+      </p>
+    </div>
+
+    <h2 class="govuk-heading-m">Class 1A National Insurance</h2>
+
+    <p class="govuk-body">
+      You must pay Class 1A National Insurance on most benefits you provide to employees.
+      <a href="https://www.gov.uk/guidance/class-1a-national-insurance-rates-and-thresholds" class="govuk-link">Check the current rates and thresholds</a>.
+    </p>
+
+    <p class="govuk-body">
+      You must pay Class 1A National Insurance by 22 July (or 19 July if paying by post).
+    </p>
+
+    <p class="govuk-body">
+      <a href="/" class="govuk-link">Submit another P11D</a>
+    </p>
+
+    <h3 class="govuk-heading-s">Help and support</h3>
+
+    <p class="govuk-body">
+      <a href="https://www.gov.uk/contact-hmrc" class="govuk-link">Contact HMRC</a> if you need help with P11D submissions or Class 1A National Insurance.
+    </p>
+
+  </div>
+</div>
+{% endblock %}

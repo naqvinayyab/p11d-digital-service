@@ -1,0 +1,145 @@
+{% extends "_layout.html" %}
+
+{% block beforeContent %}
+<a class="govuk-back-link" href="/">Back</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">
+          There is a problem
+        </h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% for field, error in errors %}
+            <li>
+              <a href="#{{ field }}">{{ error.msg }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="govuk-heading-xl">Employee and employer details</h1>
+
+    <form class="form" action="/employee-details" method="post" novalidate>
+
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+          <h2 class="govuk-fieldset__heading">
+            Employee details
+          </h2>
+        </legend>
+
+        <div class="govuk-form-group{% if errors.employeeName %} govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="employee-name">
+            Full name
+          </label>
+          {% if errors.employeeName %}
+          <p id="employee-name-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.employeeName.msg }}
+          </p>
+          {% endif %}
+          <input class="govuk-input{% if errors.employeeName %} govuk-input--error{% endif %}" id="employee-name" name="employeeName" type="text" value="{{ formData.employeeDetails.employeeName or '' }}"{% if errors.employeeName %} aria-describedby="employee-name-error"{% endif %}>
+        </div>
+
+        <div class="govuk-form-group{% if errors.employeeAddress %} govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="employee-address">
+            Address
+          </label>
+          {% if errors.employeeAddress %}
+          <p id="employee-address-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.employeeAddress.msg }}
+          </p>
+          {% endif %}
+          <textarea class="govuk-textarea{% if errors.employeeAddress %} govuk-textarea--error{% endif %}" id="employee-address" name="employeeAddress" rows="5"{% if errors.employeeAddress %} aria-describedby="employee-address-error"{% endif %}>{{ formData.employeeDetails.employeeAddress or '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group{% if errors.nationalInsurance %} govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="national-insurance">
+            National Insurance number
+          </label>
+          <div id="national-insurance-hint" class="govuk-hint">
+            It's on their National Insurance card, benefit letter, payslip or P60. For example, 'QQ 12 34 56 C'.
+          </div>
+          {% if errors.nationalInsurance %}
+          <p id="national-insurance-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.nationalInsurance.msg }}
+          </p>
+          {% endif %}
+          <input class="govuk-input govuk-input--width-10{% if errors.nationalInsurance %} govuk-input--error{% endif %}" id="national-insurance" name="nationalInsurance" type="text" spellcheck="false" value="{{ formData.employeeDetails.nationalInsurance or '' }}" aria-describedby="national-insurance-hint{% if errors.nationalInsurance %} national-insurance-error{% endif %}">
+        </div>
+
+        <div class="govuk-form-group">
+          <label class="govuk-label" for="payroll-number">
+            Payroll or works number (optional)
+          </label>
+          <input class="govuk-input govuk-input--width-10" id="payroll-number" name="payrollNumber" type="text" value="{{ formData.employeeDetails.payrollNumber or '' }}">
+        </div>
+
+      </fieldset>
+
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+          <h2 class="govuk-fieldset__heading">
+            Employer details
+          </h2>
+        </legend>
+
+        <div class="govuk-form-group{% if errors.employerName %} govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="employer-name">
+            Employer name
+          </label>
+          {% if errors.employerName %}
+          <p id="employer-name-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.employerName.msg }}
+          </p>
+          {% endif %}
+          <input class="govuk-input{% if errors.employerName %} govuk-input--error{% endif %}" id="employer-name" name="employerName" type="text" value="{{ formData.employeeDetails.employerName or '' }}"{% if errors.employerName %} aria-describedby="employer-name-error"{% endif %}>
+        </div>
+
+        <div class="govuk-form-group{% if errors.employerAddress %} govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="employer-address">
+            Employer address
+          </label>
+          {% if errors.employerAddress %}
+          <p id="employer-address-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.employerAddress.msg }}
+          </p>
+          {% endif %}
+          <textarea class="govuk-textarea{% if errors.employerAddress %} govuk-textarea--error{% endif %}" id="employer-address" name="employerAddress" rows="5"{% if errors.employerAddress %} aria-describedby="employer-address-error"{% endif %}>{{ formData.employeeDetails.employerAddress or '' }}</textarea>
+        </div>
+
+        <div class="govuk-form-group{% if errors.employerPAYE %} govuk-form-group--error{% endif %}">
+          <label class="govuk-label" for="employer-paye">
+            Employer PAYE reference
+          </label>
+          <div id="employer-paye-hint" class="govuk-hint">
+            This is on your P30BC, P35 or P14. For example, '123/AB456'.
+          </div>
+          {% if errors.employerPAYE %}
+          <p id="employer-paye-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.employerPAYE.msg }}
+          </p>
+          {% endif %}
+          <input class="govuk-input govuk-input--width-10{% if errors.employerPAYE %} govuk-input--error{% endif %}" id="employer-paye" name="employerPAYE" type="text" value="{{ formData.employeeDetails.employerPAYE or '' }}" aria-describedby="employer-paye-hint{% if errors.employerPAYE %} employer-paye-error{% endif %}">
+        </div>
+
+      </fieldset>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Continue
+      </button>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

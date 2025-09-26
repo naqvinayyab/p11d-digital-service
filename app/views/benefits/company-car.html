@@ -1,0 +1,151 @@
+{% extends "../_layout.html" %}
+
+{% block beforeContent %}
+<a class="govuk-back-link" href="/benefit-categories">Back</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">
+          There is a problem
+        </h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% for field, error in errors %}
+            <li>
+              <a href="#{{ field }}">{{ error.msg }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="govuk-heading-xl">Company car details</h1>
+
+    <p class="govuk-body">Enter the details for the company car provided to {{ formData.employeeDetails.employeeName }}.</p>
+
+    <form class="form" action="/benefits/company-car" method="post" novalidate>
+
+      <div class="govuk-form-group{% if errors.make %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="make">
+          Make
+        </label>
+        <div id="make-hint" class="govuk-hint">
+          For example, Ford, Toyota, BMW
+        </div>
+        {% if errors.make %}
+        <p id="make-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.make.msg }}
+        </p>
+        {% endif %}
+        <input class="govuk-input{% if errors.make %} govuk-input--error{% endif %}" id="make" name="make" type="text" value="{{ formData.companyCar.make or '' }}" aria-describedby="make-hint{% if errors.make %} make-error{% endif %}">
+      </div>
+
+      <div class="govuk-form-group{% if errors.model %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="model">
+          Model
+        </label>
+        {% if errors.model %}
+        <p id="model-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.model.msg }}
+        </p>
+        {% endif %}
+        <input class="govuk-input{% if errors.model %} govuk-input--error{% endif %}" id="model" name="model" type="text" value="{{ formData.companyCar.model or '' }}"{% if errors.model %} aria-describedby="model-error"{% endif %}>
+      </div>
+
+      <div class="govuk-form-group{% if errors.registration %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="registration">
+          Registration number
+        </label>
+        {% if errors.registration %}
+        <p id="registration-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.registration.msg }}
+        </p>
+        {% endif %}
+        <input class="govuk-input govuk-input--width-10{% if errors.registration %} govuk-input--error{% endif %}" id="registration" name="registration" type="text" value="{{ formData.companyCar.registration or '' }}"{% if errors.registration %} aria-describedby="registration-error"{% endif %}>
+      </div>
+
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+          <h2 class="govuk-fieldset__heading">
+            First registered
+          </h2>
+        </legend>
+        <div id="first-registered-hint" class="govuk-hint">
+          For example, 27 3 2019
+        </div>
+        <div class="govuk-date-input" id="first-registered">
+          <div class="govuk-date-input__item">
+            <div class="govuk-form-group">
+              <label class="govuk-label govuk-date-input__label" for="first-registered-day">
+                Day
+              </label>
+              <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="first-registered-day" name="firstRegisteredDay" type="text" inputmode="numeric" value="{{ formData.companyCar.firstRegisteredDay or '' }}">
+            </div>
+          </div>
+          <div class="govuk-date-input__item">
+            <div class="govuk-form-group">
+              <label class="govuk-label govuk-date-input__label" for="first-registered-month">
+                Month
+              </label>
+              <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="first-registered-month" name="firstRegisteredMonth" type="text" inputmode="numeric" value="{{ formData.companyCar.firstRegisteredMonth or '' }}">
+            </div>
+          </div>
+          <div class="govuk-date-input__item">
+            <div class="govuk-form-group">
+              <label class="govuk-label govuk-date-input__label" for="first-registered-year">
+                Year
+              </label>
+              <input class="govuk-input govuk-date-input__input govuk-input--width-4" id="first-registered-year" name="firstRegisteredYear" type="text" inputmode="numeric" value="{{ formData.companyCar.firstRegisteredYear or '' }}">
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="govuk-form-group{% if errors.cashEquivalent %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="cash-equivalent">
+          Cash equivalent of the benefit
+        </label>
+        <div id="cash-equivalent-hint" class="govuk-hint">
+          Enter the annual cash equivalent value in pounds. Do not include pence.
+        </div>
+        {% if errors.cashEquivalent %}
+        <p id="cash-equivalent-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.cashEquivalent.msg }}
+        </p>
+        {% endif %}
+        <div class="govuk-input__wrapper">
+          <div class="govuk-input__prefix" aria-hidden="true">£</div>
+          <input class="govuk-input govuk-input--width-10{% if errors.cashEquivalent %} govuk-input--error{% endif %}" id="cash-equivalent" name="cashEquivalent" type="text" inputmode="numeric" value="{{ formData.companyCar.cashEquivalent or '' }}" aria-describedby="cash-equivalent-hint{% if errors.cashEquivalent %} cash-equivalent-error{% endif %}">
+        </div>
+      </div>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="fuel-benefit">
+          Fuel benefit (optional)
+        </label>
+        <div id="fuel-benefit-hint" class="govuk-hint">
+          Enter the annual fuel benefit value in pounds if fuel was provided for private use.
+        </div>
+        <div class="govuk-input__wrapper">
+          <div class="govuk-input__prefix" aria-hidden="true">£</div>
+          <input class="govuk-input govuk-input--width-10" id="fuel-benefit" name="fuelBenefit" type="text" inputmode="numeric" value="{{ formData.companyCar.fuelBenefit or '' }}" aria-describedby="fuel-benefit-hint">
+        </div>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Continue
+      </button>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

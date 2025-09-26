@@ -43,3 +43,4 @@ public/application.css.map
 
 # Ignore the actual P11D PDF (if committed elsewhere)
 *.pdf
+claude.md

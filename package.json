@@ -1,0 +1,27 @@
+{
+  "name": "p11d-digital-service",
+  "version": "1.0.0",
+  "description": "GOV.UK digital service for P11D expenses and benefits reporting",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "jest",
+    "build": "npm run build:css",
+    "build:css": "sass app/assets/sass:public/css --style compressed"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "govuk-frontend": "^5.0.0",
+    "express-session": "^1.17.3",
+    "express-validator": "^7.0.1",
+    "nunjucks": "^3.2.4",
+    "helmet": "^7.1.0",
+    "csurf": "^1.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "sass": "^1.69.5",
+    "jest": "^29.7.0"
+  }
+}

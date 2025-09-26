@@ -1,0 +1,236 @@
+{% extends "_layout.html" %}
+
+{% block beforeContent %}
+<a class="govuk-back-link" href="/benefit-categories">Back</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds-from-desktop">
+
+    <h1 class="govuk-heading-xl">Check your answers</h1>
+
+    <h2 class="govuk-heading-m">Employee details</h2>
+
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Name
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ formData.employeeDetails.employeeName }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/employee-details">
+            Change<span class="govuk-visually-hidden"> name</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Address
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ formData.employeeDetails.employeeAddress | replace('\n', '<br>') | safe }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/employee-details">
+            Change<span class="govuk-visually-hidden"> address</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          National Insurance number
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ formData.employeeDetails.nationalInsurance }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/employee-details">
+            Change<span class="govuk-visually-hidden"> National Insurance number</span>
+          </a>
+        </dd>
+      </div>
+      {% if formData.employeeDetails.payrollNumber %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Payroll number
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ formData.employeeDetails.payrollNumber }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/employee-details">
+            Change<span class="govuk-visually-hidden"> payroll number</span>
+          </a>
+        </dd>
+      </div>
+      {% endif %}
+    </dl>
+
+    <h2 class="govuk-heading-m">Employer details</h2>
+
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Employer name
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ formData.employeeDetails.employerName }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/employee-details">
+            Change<span class="govuk-visually-hidden"> employer name</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Employer address
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ formData.employeeDetails.employerAddress | replace('\n', '<br>') | safe }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/employee-details">
+            Change<span class="govuk-visually-hidden"> employer address</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          PAYE reference
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ formData.employeeDetails.employerPAYE }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/employee-details">
+            Change<span class="govuk-visually-hidden"> PAYE reference</span>
+          </a>
+        </dd>
+      </div>
+    </dl>
+
+    {% if formData.companyCar %}
+    <h2 class="govuk-heading-m">Company car</h2>
+
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Make and model
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ formData.companyCar.make }} {{ formData.companyCar.model }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/benefits/company-car">
+            Change<span class="govuk-visually-hidden"> make and model</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Registration
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ formData.companyCar.registration }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/benefits/company-car">
+            Change<span class="govuk-visually-hidden"> registration</span>
+          </a>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Cash equivalent
+        </dt>
+        <dd class="govuk-summary-list__value">
+          £{{ formData.companyCar.cashEquivalent }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/benefits/company-car">
+            Change<span class="govuk-visually-hidden"> cash equivalent</span>
+          </a>
+        </dd>
+      </div>
+      {% if formData.companyCar.fuelBenefit %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Fuel benefit
+        </dt>
+        <dd class="govuk-summary-list__value">
+          £{{ formData.companyCar.fuelBenefit }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/benefits/company-car">
+            Change<span class="govuk-visually-hidden"> fuel benefit</span>
+          </a>
+        </dd>
+      </div>
+      {% endif %}
+    </dl>
+    {% endif %}
+
+    {% if formData.medicalInsurance %}
+    <h2 class="govuk-heading-m">Medical insurance</h2>
+
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Cash equivalent
+        </dt>
+        <dd class="govuk-summary-list__value">
+          £{{ formData.medicalInsurance.cashEquivalent }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/benefits/medical-insurance">
+            Change<span class="govuk-visually-hidden"> cash equivalent</span>
+          </a>
+        </dd>
+      </div>
+      {% if formData.medicalInsurance.insuranceProvider %}
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">
+          Provider
+        </dt>
+        <dd class="govuk-summary-list__value">
+          {{ formData.medicalInsurance.insuranceProvider }}
+        </dd>
+        <dd class="govuk-summary-list__actions">
+          <a class="govuk-link" href="/benefits/medical-insurance">
+            Change<span class="govuk-visually-hidden"> provider</span>
+          </a>
+        </dd>
+      </div>
+      {% endif %}
+    </dl>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Now submit your P11D</h2>
+
+    <p class="govuk-body">
+      By submitting this form you are confirming that, to the best of your knowledge, the details you are providing are correct.
+    </p>
+
+    <form action="/check-answers" method="post" novalidate>
+
+      <div class="govuk-warning-text">
+        <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+        <strong class="govuk-warning-text__text">
+          <span class="govuk-warning-text__assistive">Warning</span>
+          You can be fined up to £3,000 if you give false information.
+        </strong>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Submit P11D
+      </button>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

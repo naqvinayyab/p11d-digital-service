@@ -1,0 +1,95 @@
+{% extends "_layout.html" %}
+
+{% block beforeContent %}
+<div class="govuk-breadcrumbs">
+  <ol class="govuk-breadcrumbs__list">
+    <li class="govuk-breadcrumbs__list-item">
+      <a class="govuk-breadcrumbs__link" href="https://www.gov.uk">Home</a>
+    </li>
+    <li class="govuk-breadcrumbs__list-item">
+      <a class="govuk-breadcrumbs__link" href="https://www.gov.uk/browse/tax">Tax</a>
+    </li>
+    <li class="govuk-breadcrumbs__list-item">
+      <a class="govuk-breadcrumbs__link" href="https://www.gov.uk/browse/tax/dealing-with-hmrc">Dealing with HMRC</a>
+    </li>
+  </ol>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">
+      Report expenses and benefits for employees (P11D)
+    </h1>
+
+    <p class="govuk-body-l">
+      Use this service to report expenses and benefits you've provided to your employees during the tax year.
+    </p>
+
+    <div class="govuk-inset-text">
+      You must report expenses and benefits by 6 July after the end of the tax year they were provided.
+    </div>
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+
+    <p class="govuk-body">You'll need:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>your employer PAYE reference</li>
+      <li>details of the employee (name, address, National Insurance number)</li>
+      <li>details of all expenses and benefits provided</li>
+      <li>the cash equivalent value of each benefit</li>
+    </ul>
+
+    <div class="govuk-warning-text">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-warning-text__assistive">Warning</span>
+        You may have to pay a penalty if you do not report expenses and benefits by the deadline.
+      </strong>
+    </div>
+
+    <p class="govuk-body">
+      The service will time out after 60 minutes of inactivity for security reasons. Your progress will be saved.
+    </p>
+
+    <a href="/employee-details" role="button" draggable="false" class="govuk-button govuk-button--start" data-module="govuk-button">
+      Start now
+      <svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/>
+      </svg>
+    </a>
+
+  </div>
+
+  <div class="govuk-grid-column-one-third">
+    <aside class="app-related-items" role="complementary">
+      <h2 class="govuk-heading-m" id="subsection-title">
+        Related content
+      </h2>
+      <nav role="navigation" aria-labelledby="subsection-title">
+        <ul class="govuk-list govuk-!-font-size-16">
+          <li>
+            <a href="https://www.gov.uk/employer-reporting-expenses-benefits">
+              Expenses and benefits: the basics
+            </a>
+          </li>
+          <li>
+            <a href="https://www.gov.uk/guidance/paye-online-for-employers">
+              PAYE Online for employers
+            </a>
+          </li>
+          <li>
+            <a href="https://www.gov.uk/government/publications/paye-end-of-year-returns-guide-for-employers">
+              End of year returns: guide for employers
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+  </div>
+
+</div>
+{% endblock %}

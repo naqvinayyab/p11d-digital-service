@@ -1,0 +1,97 @@
+{% extends "../_layout.html" %}
+
+{% block beforeContent %}
+<a class="govuk-back-link" href="/benefit-categories">Back</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">
+          There is a problem
+        </h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% for field, error in errors %}
+            <li>
+              <a href="#{{ field }}">{{ error.msg }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <h1 class="govuk-heading-xl">Medical insurance</h1>
+
+    <p class="govuk-body">Enter the details for medical insurance provided to {{ formData.employeeDetails.employeeName }}.</p>
+
+    <form class="form" action="/benefits/medical-insurance" method="post" novalidate>
+
+      <div class="govuk-form-group{% if errors.cashEquivalent %} govuk-form-group--error{% endif %}">
+        <label class="govuk-label" for="cash-equivalent">
+          Cash equivalent of the benefit
+        </label>
+        <div id="cash-equivalent-hint" class="govuk-hint">
+          Enter the total annual cost of the medical insurance premiums in pounds. Do not include pence.
+        </div>
+        {% if errors.cashEquivalent %}
+        <p id="cash-equivalent-error" class="govuk-error-message">
+          <span class="govuk-visually-hidden">Error:</span> {{ errors.cashEquivalent.msg }}
+        </p>
+        {% endif %}
+        <div class="govuk-input__wrapper">
+          <div class="govuk-input__prefix" aria-hidden="true">£</div>
+          <input class="govuk-input govuk-input--width-10{% if errors.cashEquivalent %} govuk-input--error{% endif %}" id="cash-equivalent" name="cashEquivalent" type="text" inputmode="numeric" value="{{ formData.medicalInsurance.cashEquivalent or '' }}" aria-describedby="cash-equivalent-hint{% if errors.cashEquivalent %} cash-equivalent-error{% endif %}">
+        </div>
+      </div>
+
+      <fieldset class="govuk-fieldset">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+          <h2 class="govuk-fieldset__heading">
+            Who was covered?
+          </h2>
+        </legend>
+        <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="covered-employee" name="covered" type="checkbox" value="employee" checked>
+            <label class="govuk-label govuk-checkboxes__label" for="covered-employee">
+              Employee
+            </label>
+          </div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="covered-spouse" name="covered" type="checkbox" value="spouse"{% if formData.medicalInsurance.covered and 'spouse' in formData.medicalInsurance.covered %} checked{% endif %}>
+            <label class="govuk-label govuk-checkboxes__label" for="covered-spouse">
+              Spouse or civil partner
+            </label>
+          </div>
+          <div class="govuk-checkboxes__item">
+            <input class="govuk-checkboxes__input" id="covered-children" name="covered" type="checkbox" value="children"{% if formData.medicalInsurance.covered and 'children' in formData.medicalInsurance.covered %} checked{% endif %}>
+            <label class="govuk-label govuk-checkboxes__label" for="covered-children">
+              Children
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="insurance-provider">
+          Insurance provider (optional)
+        </label>
+        <input class="govuk-input" id="insurance-provider" name="insuranceProvider" type="text" value="{{ formData.medicalInsurance.insuranceProvider or '' }}">
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Continue
+      </button>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

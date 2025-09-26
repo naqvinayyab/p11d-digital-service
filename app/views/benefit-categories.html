@@ -1,0 +1,120 @@
+{% extends "_layout.html" %}
+
+{% block beforeContent %}
+<a class="govuk-back-link" href="/employee-details">Back</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errors %}
+    <div class="govuk-error-summary" data-module="govuk-error-summary">
+      <div role="alert">
+        <h2 class="govuk-error-summary__title">
+          There is a problem
+        </h2>
+        <div class="govuk-error-summary__body">
+          <ul class="govuk-list govuk-error-summary__list">
+            {% for field, error in errors %}
+            <li>
+              <a href="#{{ field }}">{{ error.msg }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <form class="form" action="/benefit-categories" method="post" novalidate>
+
+      <div class="govuk-form-group{% if errors.categories %} govuk-form-group--error{% endif %}">
+        <fieldset class="govuk-fieldset" aria-describedby="categories-hint">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
+            <h1 class="govuk-fieldset__heading">
+              What benefits did you provide?
+            </h1>
+          </legend>
+          <div id="categories-hint" class="govuk-hint">
+            Select all benefits and expenses you provided to {{ formData.employeeDetails.employeeName }}.
+          </div>
+          {% if errors.categories %}
+          <p id="categories-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> {{ errors.categories.msg }}
+          </p>
+          {% endif %}
+          <div class="govuk-checkboxes" data-module="govuk-checkboxes">
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="categories" name="categories" type="checkbox" value="company-car"{% if formData.selectedCategories and 'company-car' in formData.selectedCategories %} checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="categories">
+                Company car
+              </label>
+              <div id="categories-item-hint" class="govuk-hint govuk-checkboxes__hint">
+                Cars available for private use, including lease cars
+              </div>
+            </div>
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="categories-2" name="categories" type="checkbox" value="fuel-benefit"{% if formData.selectedCategories and 'fuel-benefit' in formData.selectedCategories %} checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="categories-2">
+                Fuel for company cars
+              </label>
+            </div>
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="categories-3" name="categories" type="checkbox" value="company-van"{% if formData.selectedCategories and 'company-van' in formData.selectedCategories %} checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="categories-3">
+                Company van
+              </label>
+            </div>
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="categories-4" name="categories" type="checkbox" value="medical-insurance"{% if formData.selectedCategories and 'medical-insurance' in formData.selectedCategories %} checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="categories-4">
+                Medical insurance
+              </label>
+              <div id="categories-4-item-hint" class="govuk-hint govuk-checkboxes__hint">
+                Private medical insurance premiums
+              </div>
+            </div>
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="categories-5" name="categories" type="checkbox" value="beneficial-loans"{% if formData.selectedCategories and 'beneficial-loans' in formData.selectedCategories %} checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="categories-5">
+                Beneficial loans
+              </label>
+              <div id="categories-5-item-hint" class="govuk-hint govuk-checkboxes__hint">
+                Loans with no interest or low interest rates
+              </div>
+            </div>
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="categories-6" name="categories" type="checkbox" value="accommodation"{% if formData.selectedCategories and 'accommodation' in formData.selectedCategories %} checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="categories-6">
+                Living accommodation
+              </label>
+            </div>
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="categories-7" name="categories" type="checkbox" value="entertainment"{% if formData.selectedCategories and 'entertainment' in formData.selectedCategories %} checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="categories-7">
+                Entertainment
+              </label>
+            </div>
+            <div class="govuk-checkboxes__item">
+              <input class="govuk-checkboxes__input" id="categories-8" name="categories" type="checkbox" value="general-expenses"{% if formData.selectedCategories and 'general-expenses' in formData.selectedCategories %} checked{% endif %}>
+              <label class="govuk-label govuk-checkboxes__label" for="categories-8">
+                General expenses
+              </label>
+              <div id="categories-8-item-hint" class="govuk-hint govuk-checkboxes__hint">
+                Other expenses and benefits not listed above
+              </div>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <button class="govuk-button" data-module="govuk-button">
+        Continue
+      </button>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

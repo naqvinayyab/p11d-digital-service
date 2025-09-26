@@ -1,0 +1,35 @@
+@use "../../../node_modules/govuk-frontend/dist/govuk/all";
+
+// Additional custom styles can be added here
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .govuk-input:focus,
+  .govuk-textarea:focus,
+  .govuk-select:focus {
+    outline: 3px solid;
+  }
+}
+
+// Print styles
+@media print {
+  .govuk-header,
+  .govuk-footer,
+  .govuk-breadcrumbs,
+  .govuk-back-link,
+  .govuk-button {
+    display: none;
+  }
+
+  .govuk-summary-list__actions {
+    display: none;
+  }
+}
+
+// Skip link focus styles
+.govuk-skip-link:focus {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  z-index: 9999;
+}
